@@ -1,219 +1,124 @@
 <p align="center">
-  <img src="assets/context_hero_banner.jpg" alt="Context Engineer Por Hero Banner" width="100%" style="border-radius: 12px;" />
+  <img src="./assets/context_hero_banner.jpg" alt="Context Engineer Por" width="760" />
 </p>
 
-<h1 align="center">🧠 Context Engineer Por — Sovereign Working Memory OS</h1>
+# context-engineer-por
 
-<p align="center">
-  <strong>Autonomous Context Compression, Progressive Working Memory Tiers, and Automated Sovereign Security Gates for AI Coding Agents. Zero Amnesia • Zero Bloat • Sub-2s Bootstrap.</strong>
-</p>
+Production context-engineering operating system and deterministic token-budget toolkit for coding agents. It keeps router files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) compact, prevents agent amnesia across long sessions, and enforces hard pre-push security and context hygiene gates.
 
-<p align="center">
-  <img src="https://shieldcn.dev/badge/Version-v8.0?variant=secondary&theme=emerald" alt="Version" />
-  <img src="https://shieldcn.dev/badge/Engine-Progressive_Tiers?variant=secondary&theme=blue" alt="Engine" />
-  <img src="https://shieldcn.dev/badge/Security-Sovereign_Gate_5%2F5?variant=secondary&theme=cyan" alt="Security" />
-  <img src="https://shieldcn.dev/badge/License-MIT?variant=secondary&theme=zinc" alt="License" />
-</p>
+Context is a finite attention budget: past a threshold, extra instructions actively degrade reasoning—especially on smaller or faster models. `context-engineer-por` replaces bloated prompt walls with progressive-disclosure modules, a dependency-free `token_audit.py` doctor, an ultra-dense `<50`-token state anchor, and a pre-push `sovereign-gate` script.
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=bash,python,git,linux,markdown&perline=5" alt="Real Tech Stack" />
-</p>
+Works across **Antigravity CLI (`agy`)**, **Claude Code**, **OpenAI Codex CLI**, **Kiro CLI**, **OpenCode**, **CommandCode**, **Cursor**, **GitHub Copilot**, and **Windsurf** via [SKILL.md](./SKILL.md).
 
----
+## Installation
 
-## ⚡ 1. The 30-Second Value Proposition
-
-Large context windows (200k–2M tokens) are an illusion. Past a critical attention threshold (~15%–20% of window size), large language models experience **attention dilution, needle-in-haystack blindness, and cognitive amnesia**.
-
-> *"Context is a finite attention budget. Every token competes with every other token. More context ≠ better. Past a threshold, extra tokens actively degrade reasoning. Goal: smallest set of high-signal tokens = maximum output quality."*
-
-**Context Engineer Por** eliminates context rot by enforcing a strict **Dual-Tier Working Memory Engine**:
-* **Long-Term Anchor (`context/AGENT.md`):** Strictly $\le 100$ lines. Venture identity, architecture invariants, and non-negotiable rules.
-* **Short-Term Memory (`context/STATE.md`):** Strictly $\le 50$ lines. Active sprint milestone, current blockers, and immediate 3-task queue.
-* **Deep Documentation Hub (`docs/`):** Detailed specifications loaded on-demand, never polluting the root prompt.
-
-**Result:** Any human developer or AI agent (Claude Code, Cursor, Windsurf, Antigravity) boots in **under 2 seconds** with 100% precision.
-
----
-
-## 🗺️ 2. The Master Visual Cognitive Flow Diagram
-
-```mermaid
-graph TD
-  classDef bad fill:#fee2e2,stroke:#ef4444,stroke-width:2px,color:#991b1b;
-  classDef engine fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#065f46;
-  classDef memory fill:#1e293b,stroke:#0ea5e9,stroke-width:2px,color:#fff;
-  classDef output fill:#f0f9ff,stroke:#0ea5e9,stroke-width:2px,color:#0369a1;
-
-  subgraph Problem [⚠️ Context Entropy Trap]
-    RawSession([💬 Massive Multi-Turn Session]):::bad --> Bloat[Token Exhaustion & Silent Forgetting]
-    Bloat --> Hallucinate[Stale Assumptions & Hallucinations]
-  end
-
-  subgraph MemoryOS [🧠 Context Engineer OS]
-    Bloat --> Audit[🕵️ scripts/token_audit.py<br/>Automated Line & Token Budgeting]:::engine
-    Audit --> DualTier[🏛️ Dual-Tier Memory Scaffold]:::engine
-    DualTier --> Anchor[context/AGENT.md • ≤100 Lines<br/>Long-Term Immutable Invariants]:::memory
-    DualTier --> Sprint[context/STATE.md • ≤50 Lines<br/>Short-Term Ephemeral Working State]:::memory
-    DualTier -.-> DeepDocs[docs/ Hub • Deep Specs On-Demand]:::memory
-  end
-
-  subgraph GatePipeline [🛡️ Sovereign Gate Pre-Push Audit]
-    Anchor & Sprint --> Gate[🔒 scripts/sovereign_gate.sh<br/>5/5 Automated Pre-Push Gates]:::engine
-    Gate --> VerifiedShip[🚀 High-Fidelity Execution & Clean Git Diffs]:::output
-  end
-```
-
----
-
-## 🏛️ 3. The 4-Tier Engineering Architecture
-
-| Tier | Layer / Component | File / Tool | Token Budget & Standard |
-| :--- | :--- | :--- | :--- |
-| **⚡ Tier 1** | **Root Router File** | `AGENTS.md` / `CLAUDE.md` | **Strictly $\le 50$ lines** • High-signal routing rules only |
-| **🧠 Tier 2** | **Dual-Tier Working Memory** | `context/AGENT.md` + `STATE.md` | **Strictly $\le 150$ lines total (~790 tokens)** • Sub-2s agent bootstrap |
-| **🛡️ Tier 3** | **Sovereign Security Gates** | `scripts/sovereign_gate.sh` | **5 Automated Pre-Push Audits** (Gitleaks, tokens, budgets, CVEs, HMAC) |
-| **📊 Tier 4** | **Token & Line Budget Scanner** | `scripts/token_audit.py` | Continuous entropy & line budget monitoring across all workspaces |
-
----
-
-## ⚡ 3.1 Active State Anchor & Token Circuit Breaker (v8.0)
-
-Context Engineer Por v8 introduces two deterministic engineering instruments directly inside `scripts/token_audit.py`:
-
-### 🎯 1. Active State Anchor (`python3 token_audit.py anchor`)
-Eliminates agent amnesia and worktree desync across parallel branches in **under 50 tokens**:
-```bash
-python3 context-engineer-por/scripts/token_audit.py anchor <project-root>
-```
-
-**Output Contract:**
-```yaml
----
-anchor:
-  branch: develop (7a8b9c0)
-  dirty_files: 3
-  task: T1: Build camera bridge | file: cam.ts | verify: bun test cam.test.ts
----
-```
-
-### 🛑 2. Token & Loop Circuit Breaker (`python3 token_audit.py circuit-breaker`)
-Halts runaway agent loops before they drain API quota or burn ThinkPad RAM:
-```bash
-# Check status
-python3 context-engineer-por/scripts/token_audit.py circuit-breaker <project-root>
-
-# Record verify result (auto-halts on 3 consecutive failures)
-python3 context-engineer-por/scripts/token_audit.py circuit-breaker <project-root> --record-fail T1
-python3 context-engineer-por/scripts/token_audit.py circuit-breaker <project-root> --record-pass T1
-
-# Record file edit (auto-halts on 5 edits without green verify)
-python3 context-engineer-por/scripts/token_audit.py circuit-breaker <project-root> --record-edit src/auth.ts
-python3 context-engineer-por/scripts/token_audit.py circuit-breaker <project-root> --record-verified
-```
-
-#### Dual Failure Rules:
-- **3-Strike Task Rule:** 3 consecutive verify failures $\rightarrow$ Exit 1 (`STOP looping. Research the blocker`).
-- **5-Edit File Rule:** 5 consecutive edits to the same file without passing verify $\rightarrow$ Exit 1 (`STOP thrashing`).
-
----
-
----
-
-## 📂 4. Deep Architecture & Universal Specs
-
-<p align="center">
-  <img src="assets/context_architecture.jpg" alt="Context Engineer Architecture Diagram" width="100%" style="border-radius: 12px;" />
-</p>
+Requires `python3` (zero third-party Python dependencies). Optional: `bun` (for anchor/circuit tests) and `gitleaks` (for `sovereign-gate`).
 
 <details>
-<summary><b>🧠 4.1 Universal Cross-Harness Router Table</b></summary>
-<br>
+<summary>Install via Git + Symlink Installer (30-second setup)</summary>
 
-Context Engineer Por maps natively across all modern AI harnesses without rewriting cognitive DNA:
+```bash
+git clone https://github.com/christpor/context-engineer-por.git ~/projects/context-engineer-por
+cd ~/projects/context-engineer-por
+bash ./install.sh
+```
 
-| Universal Term | Claude Code | Cursor | GitHub Copilot | Windsurf | Antigravity CLI |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Router File** | `CLAUDE.md` | `.cursorrules` | `.github/copilot-instructions.md` | `.windsurfrules` | `AGENTS.md` |
-| **Agent Brain** | `context/AGENT.md` | `context/AGENT.md` | `context/AGENT.md` | `context/AGENT.md` | `context/AGENT.md` |
-| **Working Memory** | `context/STATE.md` | `context/STATE.md` | `context/STATE.md` | `context/STATE.md` | `context/STATE.md` |
-| **Deep Hub** | `docs/` | `docs/` | `docs/` | `docs/` | `docs/` |
-| **Compact Command** | `/compact` | New Chat | New Chat | New Chat | `/compact` |
-
-### Core Silent Audit Invariants:
-1. **Zero-Delta Baseline:** Prove mathematically why existing native features failed before writing a new file.
-2. **Cross-Skill Isolation:** Never hallucinate uninstalled or phantom modules.
-3. **Byte-Stable Caching:** Keep heavy system instructions at the absolute top of the file to maximize KV cache hits.
+`install.sh` symlinks `sovereign-gate` into `~/.local/bin/sovereign-gate` and symlinks this skill into every detected harness directory (`~/.gemini/config/skills`, `~/.claude/skills`, `~/.kiro/skills`, `~/.config/opencode/skills`, `~/.commandcode/skills`, `~/.codex/skills`, `~/.agents/skills`) without creating stale copies.
 
 </details>
 
 <details>
-<summary><b>🛡️ 4.2 The 5 Sovereign Security Gates HUD (Automated 5/5 Pre-Push Verification)</b></summary>
-<br>
+<summary>Install via ~/.agent-profile</summary>
 
-The bundled `scripts/sovereign_gate.sh` verifies every commit before pushing:
+Enable `context-engineer-por` in `~/.agent-profile/skills.txt` and run:
 
-| Sovereign Gate | Verification Method | Security Objective | Status |
-| :--- | :--- | :--- | :--- |
-| **[1/5] Gitleaks Scan** | `gitleaks detect` | Zero hardcoded API keys, JWT tokens, or private secrets | **PASS (0 Leaks) ✅** |
-| **[2/5] Token Heuristics** | Regex Entropy Matcher | Flags suspicious high-entropy tokens before staging | **PASS (Clean) ✅** |
-| **[3/5] Context Budget** | `wc -l` automated audit | Enforces `AGENT.md` $\le 100$ lines & `STATE.md` $\le 50$ lines | **PASS (Verified) ✅** |
-| **[4/5] Dependency Audit** | CVE Registry Scan | Zero unvetted or high-vulnerability packages | **PASS (Audited) ✅** |
-| **[5/5] 0-PII Salted HMAC** | Cryptographic Salt Verify | Enforces `HMAC_SHA256` for all user identifiers | **PASS (0-PII) ✅** |
+```bash
+~/.agent-profile/sync-skills.sh --check
+~/.agent-profile/sync-skills.sh
+```
 
 </details>
+
+### Quick Run
+
+```bash
+# Audit any repository for router/brain line budgets, 32KiB caps, drift, and TODO integrity
+python3 ./scripts/token_audit.py doctor /path/to/your-project
+
+# Emit a <50-token live state anchor for fresh session startup
+python3 ./scripts/token_audit.py anchor /path/to/your-project
+
+# Install the pre-push security and context hygiene hook in any git repo
+sovereign-gate --install-hook
+```
+
+## Why This Exists (Problem -> Fix)
+
+### 1. Bloated instruction files degrade model accuracy -> Doctor-driven line & byte budgets
+[scripts/token_audit.py](./scripts/token_audit.py) (`doctor` and `audit`) measures router files (<=50 lines), `AGENT.md` brains (<=100 lines), combined `AGENTS.md` byte totals against the 32KiB cap, unlinked modules, and `TODO.md` verification integrity—replacing model vibes with deterministic exit codes.
+
+### 2. Long sessions cause agent amnesia and runaway edit loops -> `<50`-token State Anchor & Circuit Breaker
+[modules/14-state-anchor.md](./modules/14-state-anchor.md) and `token_audit.py anchor` / `circuit-breaker` pin active branch and task state in under 50 tokens while halting runaway loops after 3 consecutive task failures or 5 file edits without a green verify.
+
+### 3. Loading every rule at once burns context window -> Progressive 3-Tier Module Router
+[SKILL.md](./SKILL.md) acts as a compact router (~1,086 tokens) that loads only the single module needed on demand—from Tier 1 small scripts to Tier 3 multi-package projects ([modules/13-project-brain.md](./modules/13-project-brain.md)).
+
+### 4. Secrets or oversized context slip into public commits -> Sovereign Pre-Push Gate
+[scripts/sovereign_gate.sh](./scripts/sovereign_gate.sh) runs a 5-stage pre-push check (Gitleaks credential scan, token heuristics, dependency audit, context budget check, and `.private/` protection) before code leaves your machine.
+
+## Reference
+
+### Scripts & Core Files
+
+| File | Purpose |
+|---|---|
+| [SKILL.md](./SKILL.md) | Core router, Universal Vocabulary table, Phase 0 doctor rules, and 3-Tier Output Contract |
+| [install.sh](./install.sh) | Symlink-safe installer for `sovereign-gate` and all 7 harness skill directories |
+| [scripts/token_audit.py](./scripts/token_audit.py) | CLI for `audit`, `doctor`, `summary-check`, `profile-check`, `anchor`, and `circuit-breaker` |
+| [scripts/sovereign_gate.sh](./scripts/sovereign_gate.sh) | 5-stage pre-push security and context hygiene gate (`--install-hook`) |
+| [scripts/test_token_audit.py](./scripts/test_token_audit.py) | 16 Python unit tests for `token_audit.py` |
+| [scripts/anchor_and_circuit.test.ts](./scripts/anchor_and_circuit.test.ts) | 4 Bun integration tests for state anchor and circuit breaker |
+| [CHANGELOG.md](./CHANGELOG.md) | Version history (current: v7.1) |
 
 <details>
-<summary><b>📚 4.3 The 12 Modular Context Engineering Units Index</b></summary>
-<br>
+<summary>Modules & References (20 files)</summary>
 
-All modular knowledge units are located in [`modules/`](./modules/) and [`references/`](./references/):
+**Modules**
+- [modules/00-architecture.md](./modules/00-architecture.md) — 3-Layer context architecture
+- [modules/01-design.md](./modules/01-design.md) — Tier 1–3 progressive context setup
+- [modules/02-trim.md](./modules/02-trim.md) — Trimming bloated context files
+- [modules/03-session.md](./modules/03-session.md) — Session compaction and token diet
+- [modules/04-model-tier.md](./modules/04-model-tier.md) — Choosing model tiers by task complexity
+- [modules/05-amnesia.md](./modules/05-amnesia.md) — Diagnosing and fixing agent amnesia
+- [modules/06-skill-index.md](./modules/06-skill-index.md) — Building and pruning `SKILL_INDEX.md`
+- [modules/07-handoff.md](./modules/07-handoff.md) — Structured session handoff protocol
+- [modules/08-correction.md](./modules/08-correction.md) — Turning repeated mistakes into rules/skills
+- [modules/09-cross-tool.md](./modules/09-cross-tool.md) — Switching coding-agent harnesses mid-project
+- [modules/10-universal.md](./modules/10-universal.md) — Just-in-time retrieval and verify-before-done
+- [modules/11-skill-integrity.md](./modules/11-skill-integrity.md) — Safety checks for infra/auth/billing skills
+- [modules/12-epistemic-clone-vault.md](./modules/12-epistemic-clone-vault.md) — Long-term memory vault integration
+- [modules/13-project-brain.md](./modules/13-project-brain.md) — Nested `AGENTS.md` and `DECISIONS.md` for monorepos
+- [modules/14-state-anchor.md](./modules/14-state-anchor.md) — Active state anchor and loop circuit breaker
 
-| Module | Purpose |
-| :--- | :--- |
-| **`00-architecture.md`** | Core principles of context budgeting and token mechanics. |
-| **`01-design.md`** | Designing project-specific `CLAUDE.md` and `AGENTS.md` router files. |
-| **`02-trim.md`** | Tactical methods for aggressive token trimming and pruning. |
-| **`03-session.md`** | Session lifecycle management, checkpointing, and compaction protocols. |
-| **`04-model-tier.md`** | Model tiering strategy: routing tasks by complexity, latency, and cost. |
-| **`05-amnesia.md`** | Root cause analysis and mitigation for long-running agent amnesia. |
-| **`06-skill-index.md`** | Systematic indexing and routing for custom agent skills. |
-| **`07-handoff.md`** | Structured state handoffs between agents, subagents, and sessions. |
-| **`08-correction.md`** | Techniques for delivering clear course-corrections to agents. |
-| **`09-cross-tool.md`** | Cross-platform compatibility strategies for multi-agent workflows. |
-| **`10-universal.md`** | The universal context format: interoperability across all modern harnesses. |
-| **`11-skill-integrity.md`** | Self-healing skill auditor ensuring tools adhere to sovereign standards. |
-| **`references/00-model-profiles.md`** | Exact context limits and attention thresholds across Claude, Gemini, GPT, DeepSeek. |
+**References**
+- [references/00-model-profiles.md](./references/00-model-profiles.md) — Model context windows and burn rates
+- [references/01-audit-protocol.md](./references/01-audit-protocol.md) — Full existing-project context audit
+- [references/02-session-playbook.md](./references/02-session-playbook.md) — End-to-end worked session playbook
+- [references/03-model-routing.md](./references/03-model-routing.md) — Cost-aware model routing table
+- [references/evidence.md](./references/evidence.md) — Source citations behind context-budget rules
 
 </details>
 
----
+## Verification
 
-## 🚀 5. Quick Start & Installation
-
-### Option A: Instant 1-Click Installation (Symlinks + Git Hook)
-Run the automated installer to symlink `sovereign-gate` to your global `PATH` and configure pre-push hooks:
+Run the full local test suite (must exit 0):
 
 ```bash
-chmod +x install.sh && ./install.sh
+python3 -m unittest ./scripts/test_token_audit.py
+bun test ./scripts/anchor_and_circuit.test.ts
+python3 ./scripts/token_audit.py doctor .
 ```
 
-### Option B: Manual Integration
-Inject the Context Engineer skill into your agent harness:
+## License
 
-```bash
-# Antigravity CLI / Kiro / Claude Code
-cp SKILL.md ~/.gemini/config/skills/context-engineer-por/SKILL.md
-```
-
-### Option C: Run Security & Context Audit Manually
-```bash
-# Run the 5-Gate pre-push verification on any active repository
-sovereign-gate
-```
-
----
-
-## 📄 6. License
-Distributed under the [MIT License](LICENSE) © 2026 Christpor Rin.
-
+[MIT](./LICENSE)
