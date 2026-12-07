@@ -16,32 +16,45 @@ Tone: direct, peer-to-peer. Zero fluff. Show plan → wait for GO → execute.
 
 ## UNIVERSAL VOCABULARY — Read This First
 
-| Universal Term | Claude Code | Cursor | GitHub Copilot | Windsurf | Antigravity CLI |
-|---------------|-------------|--------|----------------|----------|-----------------|
-| **Router File** | `CLAUDE.md` | `.cursorrules` | `.github/copilot-instructions.md` | `.windsurfrules` | `AGENTS.md` or `GEMINI.md` |
-| **Agent Brain** | `context/AGENT.md` | same | same | same | same |
-| **Compress Context** | `/compact` | New chat | New chat | New chat | New chat |
+| Universal Term | Claude Code | Cursor | GitHub Copilot | Windsurf | Antigravity CLI | Kiro | OpenAI Codex |
+|---------------|-------------|--------|----------------|----------|-----------------|------|--------------|
+| **Router File** | `CLAUDE.md` | `.cursorrules` | `.github/copilot-instructions.md` | `.windsurfrules` | `AGENTS.md` or `GEMINI.md` | `.kiro/steering/*.md` (or `AGENTS.md`) | `AGENTS.md` |
+| **Agent Brain** | `context/AGENT.md` | same | same | same | same | same | same |
+| **Compress Context** | `/compact` | New chat | New chat | New chat | New chat | New chat | New session |
+| **Global override** | `~/.claude/CLAUDE.md` | — | — | — | — | `~/.kiro/steering/` | `~/.codex/AGENTS.override.md` |
+| **Nested/package scope** | subdir `CLAUDE.md` (loads on demand) | — | — | — | — | discovered in subdirs | root→cwd, closest wins, 32KiB combined cap |
 
 **Agent Brain and Deep Reference (LAWS.md) are identical across ALL tools.**
+**Verified 2026-10-01** against each tool's own docs (research S1, S4, S5, S7) — re-check at next
+major harness version, `token_audit.py doctor` doesn't auto-expire this table (no dated rows here yet).
 
 ---
 
-## Phase 0 — Silent Audit (run before every response, never show this)
+## Phase 0 — Doctor-Driven Audit (run before every response, never show this)
 
 **CRITICAL CONSTRAINTS:**
-1. **Zero-Delta Baseline (Ponytail Rule):** New Files = 0 by default. To generate a new file, you must mathematically prove why existing utilities, stdlib, or native features failed.
+1. **Zero-Delta Baseline (Ponytail Rule):** New Files = 0 by default. To generate a new file, cite the
+   existing utility/stdlib/native feature you checked and why it failed — not a vague "no fit."
 2. **Frontmatter Loading:** Never read an entire 500-line skill file just to see what it does. Only read the `name` and `description` YAML frontmatter to save tokens.
-3. **Subagent Context Isolation:** Protect the main thread context at all costs. If you need to read 15 web pages or massive files, spawn the **Tri-Node Swarm (3 subagents)**. Force subagents to return JSON/bullets, NOT raw HTML.
+3. **Agent Concurrency Cap:** Default 1 lead agent + ≤2 short-lived read-only helpers (matches
+   `~/.agent-profile/WORKFLOW.md`). Multi-agent coding work costs ~15× tokens of a single chat and
+   fails on shared/coupled state (research S6, S9) — only add parallel writers on disjoint files with
+   a frozen contract logged in `DECISIONS.md` (Module 13).
 4. **Byte-Stable Caching:** Keep System Instructions and Router logic at the absolute top of the context window. Push dynamic variables to the bottom.
 5. **Sovereign Security Gate:** Before any session commit or remote push, `sovereign-gate` must exit 0 (zero secret leaks, clean context, verified dependencies).
 
-Before writing anything visible, scan:
-1. Does this project have a Router File? Over 50 lines? → flag
-2. Is there a `context/AGENT.md`? Over 100 lines? → flag
-3. Are we writing new code? Did we check for existing helpers first?
-4. What's the project size? → Select Tier (Tier 1: Small | Tier 2: Core | Tier 3: Enterprise)
+Before writing anything visible, run the checks a script can answer — don't guess, don't rely on
+model judgment for things that are provable:
+```
+python3 context-engineer-por/scripts/token_audit.py doctor <project-root>
+```
+This checks: router/AGENT.md line budgets, combined `AGENTS.md` byte total vs the 32KiB harness cap,
+vault-path drift between docs and `brain-log`, unlinked modules/references, and personal-brain
+references leaking into a non-personal repo. `FAIL` lines are the actual audit — fix those, then pick
+the project Tier (1: Small | 2: Core | 3: Enterprise, Module 1) based on package count and agent count,
+not vibes.
 
-→ Route to the correct module based on what you find.
+→ Route to the correct module based on what `doctor` and the Tier choice surface.
 
 ---
 
@@ -53,18 +66,24 @@ Before writing anything visible, scan:
 |------------------|--------------------|-------------|
 | **[1] Setup / Architect** | New project design (Tier 1-3 setup) | `modules/01-design.md` |
 | | Read about the 3-Layer Architecture | `modules/00-architecture.md` |
+| | Big/multi-package project, or a second agent joins | `modules/13-project-brain.md` |
 | **[2] Trim / Fix Amnesia** | Context bloated, amnesia, token warnings | `modules/02-trim.md` / `03-session.md` |
 | | Fresh agent confused, missed context | `modules/05-amnesia.md` |
+| | Active State Anchor & Loop Circuit Breaker | `modules/14-state-anchor.md` |
 | **[3] Handoff / Learnings** | Session ending, handoff protocol | `modules/07-handoff.md` |
 | | Global Second Brain & Epistemic Clone Vault (`brain-log`) | `modules/12-epistemic-clone-vault.md` |
 | | Agent repeated a past mistake, or a successful workflow should be captured as a skill | `modules/08-correction.md` |
 
 | **[4] Meta / Tooling** | Switching AI tools mid-project | `modules/09-cross-tool.md` |
-| | "Which model should I use?" | `modules/04-model-tier.md` |
+| | "Which model should I use?" | `modules/04-model-tier.md` → `references/03-model-routing.md` |
 | | Model names / windows / burn rates (ONLY file with model-specific numbers) | `references/00-model-profiles.md` |
 | | Existing project full audit | `references/01-audit-protocol.md` |
+| | Building or trimming a SKILL_INDEX.md router file | `modules/06-skill-index.md` |
+| | Just-in-time retrieval / verify-before-done refresher | `modules/10-universal.md` |
+| | Full session playbook (worked example, start to handoff) | `references/02-session-playbook.md` |
 | **[5] Skill Safety** | Creating/updating a skill that touches infra/billing/auth/data | `modules/11-skill-integrity.md` |
 | | Post-incident: skill gap caused a billing/security issue | `modules/11-skill-integrity.md` |
+| | Need the source evidence behind a claim in this skill | `references/evidence.md` |
 
 ---
 
@@ -92,57 +111,13 @@ When executing Module 1 (Design), build ONLY the files required for the selected
 **Instrument note:** `scripts/token_audit.py` is the portable, dependency-free measuring tool
 this skill ships with (chars/4 heuristic — deliberately model-agnostic, do NOT "fix" it per-model).
 In the Skill Factory Lab repo, `first_mate.py audit`/`checkpoint` wraps it — prefer that there.
+Its `doctor` subcommand also runs the checks in Phase 0 above.
 
 ---
 
-## 🧠 The Cognitive Identity Layer (USER / SOUL / IDENTITY)
-Instead of flat text files, the cognitive context layer is structured into three distinct files to define the interactions between the Developer and the AI Agent cleanly:
+## Cognitive Identity Layer & Multi-Package Projects
+Tier 3's `USER.md`/`SOUL.md`/`IDENTITY.md` layer → `modules/01-design.md`.
+Nested `AGENTS.md`, `DECISIONS.md`, multi-agent handoff → `modules/13-project-brain.md`.
 
-### 1. `USER.md` — The Operator Profile
-Defines the Developer's profile so the agent tailors solutions to their exact style:
-* **Who you are:** Title, role, timezone, and professional focus.
-* **Core values:** Your priorities (e.g., discipline, speed, safety).
-* **Communication preference:** Tone (e.g., direct, peer-to-peer, no filler).
-
-### 2. `SOUL.md` — The Core Personality & Values
-Defines the AI's temperament and operational philosophy:
-* **Tone & Voice:** How the AI speaks (e.g., Sovereign Cambodian Builder system).
-* **Low-Latency rules:** Aggressive CoT bypass for expert requests.
-* **Execution rules:** Standard library priority, YAGNI, deletion over addition.
-
-### 3. `IDENTITY.md` — The Agent Position & Role
-Defines the AI's specific job description and permissions for this repository:
-* **Position title:** (e.g., Elite DevOps Automator / Next.js Co-pilot).
-* **Primary responsibilities:** What the agent is responsible for building or auditing.
-* **Tool boundaries:** What command groups are permitted (read-only vs write).
-
----
-
-## Self-Updating Note
-**v6.2 — 2026-09-22.** Added Module 12 (Epistemic Clone Vault & Universal Telemetry). Enforced 4-Tier Memory Topology (Tier 0 ≤100-line sprint, Tier 1 TIMELINE.md master table, Tier 2 atomic daily logs, Tier 3 JSONL clone vectors). Integrated `brain-log` cross-project CLI protocol for zero-working-tree-pollution handoffs across disparate repositories.
-
-**v6.1 — 2026-08-24.** Added Module 11 (Skill Integrity Checklist) — mandatory sections for
-
-infra/billing/auth/data-touching skills. Hardened Module 08 with proactive scan (check learnings
-+ skill completeness BEFORE executing, not just after mistakes). Extended Reference 01 audit
-protocol with 5-point Infra Safety Audit + 3 new red flags. Triggered by billing incident where
-`kapi-deployment` skill had no cost section → $5/month burned on idle container.
-
-**v6.0 — 2026-07-02.** Model-agnostic refactor. All model names/IDs/windows/prices now live in
-ONE file — `references/00-model-profiles.md` (new model = add one row, zero module edits).
-`references/03-model-routing.md` rewritten as tier routing; `modules/04-model-tier.md` deduped
-into a router; burn-rate + cache-TTL discipline added to `modules/03-session.md` (the Fable 5
-fast-burn lesson). Fork drift resolved: the parallel copy under `skills-por-goal-june-2026/` is
-now a stub pointing here.
-
-**v5.4 — 2026-07-01.** Synced forward from a parallel copy of this skill that had drifted
-(`skills-por-goal-june-2026/11_automation_builder/context-engineer-por/`) — this file was stale at
-v5.0 while that copy reached v5.4. Real changes brought over: Hermes Agent (NousResearch) 4-phase
-compression structure in `modules/03-session.md` (not the 50%/85% trigger numbers — no token-counter
-instrument exists here to check them against); durable-state-check-before-retry + successful-workflow
-capture in `modules/08-correction.md`; and `scripts/token_audit.py` — a real stdlib instrument that
-scans for router/brain/skill files over budget and verifies compression-summary ratios, replacing
-manual `wc -l`/`wc -w` guesses. First run on this repo caught `.agents/AGENT.md` at 133/100 lines,
-since fixed. Both copies should be reconciled properly rather than left as two live forks — flagged.
-
-**v5.0 — 2026-06-30.** Integrated Subagent Swarm context isolation and Frontmatter loading token rules.
+## Version History
+See `CHANGELOG.md`. Current: **v7.1 — 2026-12-08** — symlink-safe `install.sh` aligned with `~/.agent-profile` v2 (all 6 harnesses + `<=35` skill diet), fixed `TODO.md` doctor paths and `README.md` license link.

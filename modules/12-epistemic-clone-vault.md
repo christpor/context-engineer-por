@@ -9,7 +9,7 @@ The Epistemic Clone Vault solves the fundamental multi-agent tension: **how to m
 ### 1. The 4-Tier Memory Topology
 
 ```
-~/.agents/memory/ (or <vault>/.agents/memory/)
+<vault-root>/.agents/memory/ (Christ's actual vault: /home/christ/christpor_agent_skills/.agents/memory)
 ├── short_term/
 │   └── current_sprint.md              ← Tier 0: Active Working Memory (≤ 100 lines)
 ├── TIMELINE.md                        ← Tier 1: Chronological Master Index (O(1) Date Lookup)
@@ -19,6 +19,8 @@ The Epistemic Clone Vault solves the fundamental multi-agent tension: **how to m
 │           └── YYYY-MM-DD.md          ← Tier 2: Atomic Daily Archives (Obsidian Graph)
 └── epistemic_ledger.jsonl             ← Tier 3: Machine AI Clone Training Vectors
 ```
+**Path source of truth:** `brain-log`'s `VAULT_DIR` constant (`~/.local/bin/brain-log`), not this doc.
+If the two ever disagree, `token_audit.py doctor` catches it — fix whichever is wrong, don't guess.
 
 #### Tier 0: Active Working Memory (`short_term/current_sprint.md`)
 - **Hard Line Budget:** Strictly ≤ 100 lines.
@@ -69,7 +71,8 @@ The Epistemic Clone Vault solves the fundamental multi-agent tension: **how to m
 
 When working across multiple git repositories (e.g. `generations-for-cambodia`, `kapi-deployment`, `barber-salon`), logging to the local repo alone isolates knowledge.
 
-The `brain-log` binary provides zero-friction, cross-repo telemetry without dirtying local git working trees:
+The `brain-log` binary provides zero-friction, cross-repo telemetry without dirtying local git working trees.
+Its `VAULT_DIR` constant is the single source of truth for the vault path (see Tier topology above):
 
 ```bash
 brain-log \
@@ -81,7 +84,9 @@ brain-log \
 ```
 
 #### Protocol Guarantees:
-1. **Zero Working Tree Pollution:** Appends to the centralized second brain (`~/.agents/memory/`), leaving the current project repository completely clean.
+1. **Zero Working Tree Pollution:** Appends to the centralized second brain (`VAULT_DIR` in `brain-log`,
+   currently `/home/christ/christpor_agent_skills/.agents/memory`), leaving the current project
+   repository completely clean.
 2. **Sub-15ms Latency:** Native compiled or optimized Python/Bash script executing synchronously with zero UI overhead.
 3. **Atomic Multi-Tier Sync:** In a single call, updates:
    - Tier 1 (`TIMELINE.md`)

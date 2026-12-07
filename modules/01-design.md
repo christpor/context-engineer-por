@@ -1,3 +1,27 @@
+## The Cognitive Identity Layer (USER / SOUL / IDENTITY) — Tier 3 only
+Instead of flat text files, the cognitive context layer is structured into three distinct files
+to define the interactions between the Developer and the AI Agent cleanly:
+
+### 1. `USER.md` — The Operator Profile
+Defines the Developer's profile so the agent tailors solutions to their exact style:
+* **Who you are:** Title, role, timezone, and professional focus.
+* **Core values:** Your priorities (e.g., discipline, speed, safety).
+* **Communication preference:** Tone (e.g., direct, peer-to-peer, no filler).
+
+### 2. `SOUL.md` — The Core Personality & Values
+Defines the AI's temperament and operational philosophy:
+* **Tone & Voice:** How the AI speaks (e.g., Sovereign Cambodian Builder system).
+* **Low-Latency rules:** Aggressive CoT bypass for expert requests.
+* **Execution rules:** Standard library priority, YAGNI, deletion over addition.
+
+### 3. `IDENTITY.md` — The Agent Position & Role
+Defines the AI's specific job description and permissions for this repository:
+* **Position title:** (e.g., Elite DevOps Automator / Next.js Co-pilot).
+* **Primary responsibilities:** What the agent is responsible for building or auditing.
+* **Tool boundaries:** What command groups are permitted (read-only vs write).
+
+---
+
 ## Module 1 — Context Architecture Design
 
 Build the Progressive Context system based on the Project Tier (Tier 1: Small | Tier 2: Core | Tier 3: Enterprise).

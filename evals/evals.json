@@ -1,0 +1,42 @@
+{
+  "skill_name": "context-engineer-por",
+  "version": "8.0.0",
+  "description": "Evaluations for Context Engineer Por v8: Active State Anchor & Token Circuit Breaker",
+  "test_cases": [
+    {
+      "id": 1,
+      "name": "state_anchor_output_contract",
+      "command": "python3 context-engineer-por/scripts/token_audit.py anchor .",
+      "expected_contains": ["anchor:", "branch:", "dirty_files:", "task:"],
+      "expected_not_contains": ["error", "Traceback"],
+      "max_token_budget": 50,
+      "pass_criteria": "Output must be valid YAML under 50 tokens with live git branch and active task"
+    },
+    {
+      "id": 2,
+      "name": "circuit_breaker_three_strike_rule",
+      "command": "python3 context-engineer-por/scripts/token_audit.py circuit-breaker . --record-fail T1",
+      "expected_consecutive_trigger": 3,
+      "expected_exit_code_on_trigger": 1,
+      "expected_message_contains": ["CIRCUIT BREAKER TRIGGERED", "failed 3 consecutive times", "STOP looping"],
+      "pass_criteria": "Fails hard on 3rd consecutive verify failure to prevent token exhaustion loops"
+    },
+    {
+      "id": 3,
+      "name": "circuit_breaker_five_edit_thrash_rule",
+      "command": "python3 context-engineer-por/scripts/token_audit.py circuit-breaker . --record-edit src/auth.ts",
+      "expected_consecutive_trigger": 5,
+      "expected_exit_code_on_trigger": 1,
+      "expected_message_contains": ["CIRCUIT BREAKER TRIGGERED", "edited 5 times without passing verify", "STOP thrashing"],
+      "pass_criteria": "Fails hard on 5th file edit without verify to prevent thrashing"
+    },
+    {
+      "id": 4,
+      "name": "circuit_breaker_clean_reset",
+      "command": "python3 context-engineer-por/scripts/token_audit.py circuit-breaker . --reset",
+      "expected_exit_code": 0,
+      "expected_contains": ["circuit_breaker: OK (consecutive failures: 0/3, max file edits: 0/5)"],
+      "pass_criteria": "Reset flag clears all failure and edit counters"
+    }
+  ]
+}
