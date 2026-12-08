@@ -29,6 +29,10 @@ TARGET_DIRS=(
 for target in "${TARGET_DIRS[@]}"; do
     parent_dir="$(dirname "$target")"
     if [ -d "$parent_dir" ]; then
+        if [ "$(readlink -f "$SOURCE_DIR")" = "$(readlink -f "$target" 2>/dev/null || true)" ]; then
+            echo "  OK ${target/#$HOME/~} (already source)"
+            continue
+        fi
         if [ -d "$target" ] && [ ! -L "$target" ]; then
             rm -rf "$target"
         fi

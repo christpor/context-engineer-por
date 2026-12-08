@@ -73,7 +73,6 @@ not vibes.
 | **[3] Handoff / Learnings** | Session ending, handoff protocol | `modules/07-handoff.md` |
 | | Global Second Brain & Epistemic Clone Vault (`brain-log`) | `modules/12-epistemic-clone-vault.md` |
 | | Agent repeated a past mistake, or a successful workflow should be captured as a skill | `modules/08-correction.md` |
-
 | **[4] Meta / Tooling** | Switching AI tools mid-project | `modules/09-cross-tool.md` |
 | | "Which model should I use?" | `modules/04-model-tier.md` → `references/03-model-routing.md` |
 | | Model names / windows / burn rates (ONLY file with model-specific numbers) | `references/00-model-profiles.md` |

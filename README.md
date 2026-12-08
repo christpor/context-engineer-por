@@ -64,7 +64,7 @@ sovereign-gate --install-hook
 [SKILL.md](./SKILL.md) acts as a compact router (~1,086 tokens) that loads only the single module needed on demand—from Tier 1 small scripts to Tier 3 multi-package projects ([modules/13-project-brain.md](./modules/13-project-brain.md)).
 
 ### 4. Secrets or oversized context slip into public commits -> Sovereign Pre-Push Gate
-[scripts/sovereign_gate.sh](./scripts/sovereign_gate.sh) runs a 5-stage pre-push check (Gitleaks credential scan, token heuristics, dependency audit, context budget check, and `.private/` protection) before code leaves your machine.
+[scripts/sovereign_gate.sh](./scripts/sovereign_gate.sh) runs a 5-stage pre-push check (Gitleaks credential scan, token heuristics, dependency audit, context budget check, and private vault protection) before code leaves your machine.
 
 ## Reference
 
